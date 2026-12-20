@@ -1,0 +1,5 @@
+/Tipsy
+obj/
+dist/
+*.hpkg
+.haiku-headers/

@@ -1,0 +1,5 @@
+Tipsy counts the standard drinks you have and shows a rough estimate of your blood alcohol, what that level usually feels like, and how long until it is back to zero.
+
+Drag it from its window onto the Desktop and it stays there as a replicant; the window and every replicant show the same count. It is meant for fun: it cannot tell whether you are fit to drive.
+
+Based on SoberUp, a Pebble watch app by AlumniLikeTurtles.
