@@ -93,6 +93,17 @@ else
     RESOURCES    = rc -o $(CURDIR)/obj/$(NAME).rsrc $(CURDIR)/$(RDEF) \
                    && xres -o $(CURDIR)/$@ $(CURDIR)/obj/$(NAME).rsrc \
                    && resattr -O -o $(CURDIR)/$@ $(CURDIR)/obj/$(NAME).rsrc
+    # Tracker loads the app binary as the Desktop replicant's add-on, and glibc
+    # won't dlopen a PIE executable ("Could not load add-on"). Link it the way
+    # V\OS links Clock (its RunnableAddOn macro): a shared object that also runs,
+    # with a .interp section and the CRT's _start from Scrt1.o.
+    VOS_INTERP := $(if $(findstring aarch64,$(shell $(CXX) -dumpmachine)),/lib/ld-linux-aarch64.so.1,/lib64/ld-linux-x86-64.so.2)
+    vos_crt     = $(shell $(CXX) -print-file-name=$(1))
+    EXTRA_OBJS := obj/vos-interp.o
+    override LDFLAGS += -shared -nostartfiles -Wl,-e,_start -Wl,-z,noexecstack \
+                   -Wl,--no-undefined -Wl,-soname,$(NAME) \
+                   $(call vos_crt,crti.o) $(call vos_crt,Scrt1.o) $(call vos_crt,crtbeginS.o)
+    LIBS        += $(call vos_crt,crtendS.o) $(call vos_crt,crtn.o)
   endif
 endif
 
@@ -122,6 +133,11 @@ obj/$(NAME).rsrc.o: $(RDEF) $(RSRC_DEPS)
 	objcopy --rename-section .data=.cosmoe_rsrc \
 		--add-section .note.GNU-stack=/dev/null \
 		--set-section-flags .note.GNU-stack=noload,readonly obj/$(NAME).rsrc.o
+
+obj/vos-interp.o:
+	@mkdir -p obj
+	printf '.section .interp,"a"\n.asciz "%s"\n.section .note.GNU-stack,"",%%progbits\n' $(VOS_INTERP) > obj/vos-interp.S
+	$(CXX) -c obj/vos-interp.S -o $@
 
 $(NAME): $(OBJS) $(EXTRA_OBJS) $(RDEF) $(RSRC_DEPS)
 	@mkdir -p obj
