@@ -10,9 +10,12 @@ of its window by the small handle and it stays on the Desktop as a replicant,
 working even when the app is closed. It is meant for fun: **it cannot tell whether
 you are fit to drive.**
 
-> Nothing is released yet. To try it, build it on Renku OS (see [Building](#building))
-> and install the package with `pkgman install ./tipsy-0.1.0-1-x86_64.hpkg` (or
-> `-arm64.hpkg`). [Status](#status) says what has been tested.
+> **[Download Tipsy 0.1.0](https://github.com/idumych/Tipsy/releases/tag/v0.1.0)** for Renku OS and VitruvianOS
+>
+> - Renku OS: `pkgman install ./tipsy-0.1.0-1-x86_64.hpkg` (`tipsy-0.1.0-1-arm64.hpkg` on ARM)
+> - VitruvianOS 0.7: `sudo apt install ./tipsy_0.1.0-1_amd64.deb` (`tipsy_0.1.0-1_arm64.deb` on ARM)
+>
+> [Status](#status) says what has been tested.
 
 ## Where it comes from
 
@@ -44,14 +47,15 @@ Where it differs from SoberUp:
 
 ## Screenshots
 
-Taken on Renku OS (hrev60072+3340, x86_64) in a VM.
+Taken in VMs: the first three on Renku OS (hrev60072+3340, x86_64), the last on
+VitruvianOS 0.7.0 (amd64).
 
 | | |
 |---|---|
 | ![The Tipsy window and a replicant on the Desktop](docs/screenshots/desktop.png) | ![The Settings window](docs/screenshots/settings.png) |
 | **Window and replicant**: the replicant on the Desktop, left, shows the same count | **Settings**: weight in kilograms or pounds, and sex |
-| ![The replicant's context menu](docs/screenshots/replicant-menu.png) | |
-| **Replicant menu**: right-click the replicant | |
+| ![The replicant's context menu](docs/screenshots/replicant-menu.png) | ![Tipsy and its replicant on VitruvianOS](docs/screenshots/vos-desktop.png) |
+| **Replicant menu**: right-click the replicant | **VitruvianOS**: the window and a replicant on its Desktop |
 
 ## Status
 
@@ -62,7 +66,8 @@ Taken on Renku OS (hrev60072+3340, x86_64) in a VM.
 | Desktop replicant | Works on Renku OS x86_64: dragged out, used with the app closed, kept across a Tracker restart and a reboot, removed; About and Settings… from it work |
 | `.hpkg` package, x86_64 | Built on Renku OS x86_64; installs; upgrading or uninstalling it with a replicant on the Desktop did not crash Tracker |
 | `.hpkg` package, arm64 | Cross-built on Linux; installs and runs on Renku OS arm64 (build00125, emulated in QEMU): window, settings, replicant used with the app closed and kept across a Tracker restart |
-| `.deb` packages for VitruvianOS, amd64 and arm64 | Built in CI (`deb.yml`); package checks pass; not yet run on VitruvianOS |
+| `.deb` package for VitruvianOS, amd64 | Built in CI (`deb.yml`); installs and runs on VitruvianOS 0.7.0 in a VM: window, settings, replicant used with the app closed, Open Tipsy from it |
+| `.deb` package for VitruvianOS, arm64 | Built in CI; installs and runs on VitruvianOS 0.7.0 arm64 (emulated in QEMU): window and drink count |
 
 **Known limits:** the estimate is a rough average for an adult; food, medicine,
 health and how fast you drink all change the real figure. After uninstalling,
@@ -75,7 +80,8 @@ disappear quietly.
 |---|---|
 | Renku OS x86_64 | Works (see Status) |
 | Renku OS arm64 | Works, tested on emulated arm64 (see Status) |
-| VitruvianOS amd64, arm64 | `.deb`s build in CI; not yet tested on VitruvianOS |
+| VitruvianOS amd64 | Works, replicant included (see Status) |
+| VitruvianOS arm64 | Runs, tested on emulated arm64 (see Status) |
 | Linux | Not planned: the point of Tipsy is its Desktop replicant, which needs Tracker's Desktop |
 
 ## Building
@@ -104,7 +110,9 @@ headers without building it.
 
 - `src/core/` is the estimate, plain C++ with no BeAPI, tested on any host.
 - `src/ui/` is the interface. `TipsyView` is both the window's contents and the
-  replicant: Tracker loads it from the app's own binary.
+  replicant: Tracker loads it from the app's own binary. On VitruvianOS that binary
+  is linked as a shared object that also runs (like V\OS's own Clock), because Linux
+  won't load an ordinary executable as an add-on.
 - The window and every replicant share one settings file
   (`~/config/settings/Tipsy_settings`) and reread it when it changes, so they
   show the same count.

@@ -20,3 +20,12 @@ Run on the installed package, in a Renku OS VM installed onto a 20 GB disk.
 8. Dragger menu → Remove replicant: it goes, Tracker keeps running.
 9. With a replicant on the Desktop, upgrade the package and then uninstall it:
    no crash; after a Tracker restart the replicant is gone without an error.
+
+## VitruvianOS
+
+Install with `sudo apt install ./tipsy_<V>-1_<arch>.deb`; the command key is Ctrl.
+Run steps 1–6 and 8 as above. In step 4, check the journal
+(`journalctl --user | grep instantiate`) shows no "Could not load add-on": the
+app is linked as a runnable add-on there, and a plain PIE executable can't be
+loaded. On the emulated arm64 VM, steps 1–3 are enough; drag the replicant out
+if the display allows.
