@@ -1,7 +1,8 @@
 # Tipsy
 
 **Counts your standard drinks and estimates your blood alcohol, right on the
-Desktop**, natively on [Renku OS](https://github.com/RenkuOS/Source) (a fork of Haiku).
+Desktop**, natively on [Renku OS](https://github.com/RenkuOS/Source) (a fork of Haiku), with
+packages built for [VitruvianOS](https://v-os.dev) (V\OS), a BeOS-like OS based on Linux.
 
 Press **+** for each drink. Tipsy shows a rough estimate of your blood alcohol, what
 that level usually feels like, and how long until it is back to zero. Drag it out
@@ -9,9 +10,9 @@ of its window by the small handle and it stays on the Desktop as a replicant,
 working even when the app is closed. It is meant for fun: **it cannot tell whether
 you are fit to drive.**
 
-> Nothing is released yet. To try it, build it on Renku OS x86_64 (see
-> [Building](#building)) and install the package with
-> `pkgman install ./tipsy-0.1.0-1-x86_64.hpkg`. [Status](#status) says what has been tested.
+> Nothing is released yet. To try it, build it on Renku OS (see [Building](#building))
+> and install the package with `pkgman install ./tipsy-0.1.0-1-x86_64.hpkg` (or
+> `-arm64.hpkg`). [Status](#status) says what has been tested.
 
 ## Where it comes from
 
@@ -60,7 +61,8 @@ Taken on Renku OS (hrev60072+3340, x86_64) in a VM.
 | Window, settings, first-start notice | Works on Renku OS x86_64: tested in a VM |
 | Desktop replicant | Works on Renku OS x86_64: dragged out, used with the app closed, kept across a Tracker restart and a reboot, removed; About and Settings… from it work |
 | `.hpkg` package, x86_64 | Built on Renku OS x86_64; installs; upgrading or uninstalling it with a replicant on the Desktop did not crash Tracker |
-| `.hpkg` package, arm64 | Not yet |
+| `.hpkg` package, arm64 | Cross-built on Linux; installs and runs on Renku OS arm64 (build00125, emulated in QEMU): window, settings, replicant used with the app closed and kept across a Tracker restart |
+| `.deb` packages for VitruvianOS, amd64 and arm64 | Built in CI (`deb.yml`); package checks pass; not yet run on VitruvianOS |
 
 **Known limits:** the estimate is a rough average for an adult; food, medicine,
 health and how fast you drink all change the real figure. After uninstalling,
@@ -72,8 +74,9 @@ disappear quietly.
 | Platform | State |
 |---|---|
 | Renku OS x86_64 | Works (see Status) |
-| Renku OS arm64 | Not yet built |
-| VitruvianOS, Linux | Not planned: the point of Tipsy is its Desktop replicant, which needs Tracker's Desktop |
+| Renku OS arm64 | Works, tested on emulated arm64 (see Status) |
+| VitruvianOS amd64, arm64 | `.deb`s build in CI; not yet tested on VitruvianOS |
+| Linux | Not planned: the point of Tipsy is its Desktop replicant, which needs Tracker's Desktop |
 
 ## Building
 
@@ -84,6 +87,15 @@ make                              # ./Tipsy
 make test                         # unit tests of the estimate (also on Linux)
 sh packaging/build-hpkg.sh        # tipsy-<version>-<revision>-x86_64.hpkg
 ```
+
+The arm64 `.hpkg` is cross-built on Linux against Renku's arm64 packages:
+
+```sh
+sh tools/haiku-arm64/make-sysroot.sh ~/.cache/haiku-arm64   # once
+. ~/.cache/haiku-arm64/env.sh && sh packaging/build-hpkg-arm64.sh
+```
+
+The VitruvianOS `.deb`s are built by the `deb` workflow (`gh workflow run deb.yml`).
 
 On Linux, `sh tools/haiku-typecheck.sh` checks the interface code against Haiku's
 headers without building it.
