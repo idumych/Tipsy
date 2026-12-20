@@ -1,5 +1,7 @@
 # Tipsy
 
+![Tipsy: count your drinks, right on the Desktop](docs/hero.png)
+
 **Counts your standard drinks and estimates your blood alcohol, right on the
 Desktop**, natively on [Renku OS](https://github.com/RenkuOS/Source) (a fork of Haiku), with
 packages built for [VitruvianOS](https://v-os.dev) (V\OS), a BeOS-like OS based on Linux.

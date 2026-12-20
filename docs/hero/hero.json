@@ -1,0 +1,14 @@
+{
+  "name": "Tipsy",
+  "title": ["Count your drinks,", "right on the Desktop."],
+  "subtitle": ["A rough blood alcohol estimate in a window", "or a replicant, based on SoberUp."],
+  "chips": [["Renku OS", ""], ["VitruvianOS", ""], ["Replicant", ""]],
+  "footer": "x86_64 and arm64  ·  kg or lb  ·  For fun only",
+  "style": "beos",
+  "cards": [
+    {"path": "../screenshots/settings.png", "caption": "Settings", "x": 600, "y": 70, "width": 290, "angle": -3},
+    {"path": "../screenshots/desktop.png", "caption": "Tipsy on Renku OS", "crop": [455, 10, 690, 205], "x": 930, "y": 50, "width": 310, "angle": 3},
+    {"path": "../screenshots/desktop.png", "caption": "Replicant on the Desktop", "crop": [15, 185, 240, 327], "x": 610, "y": 375, "width": 300, "angle": 2},
+    {"path": "../screenshots/vos-desktop.png", "caption": "VitruvianOS", "x": 905, "y": 335, "width": 350, "angle": -2}
+  ]
+}
